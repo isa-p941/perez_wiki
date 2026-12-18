@@ -1,5 +1,7 @@
 services:
-  app:
+  # Not named "app": Chrome forces HTTPS on the .app TLD, including a bare
+  # "app" hostname, so the tests would hang against this plain-HTTP server.
+  website:
     image: python:3.12-slim
     working_dir: /app
     volumes:
@@ -24,13 +26,13 @@ services:
     volumes:
       - .:/app:ro
     environment:
-      E2E_BASE_URL: ${E2E_BASE_URL:-http://app:5000}
+      E2E_BASE_URL: ${E2E_BASE_URL:-http://website:5000}
       SELENIUM_REMOTE_URL: http://chrome:4444/wd/hub
     command: >
       sh -c "pip install --quiet -r tests/e2e/requirements-test.txt &&
              pytest -v tests/e2e/tests.py"
     depends_on:
-      app:
+      website:
         condition: service_healthy
       chrome:
         condition: service_started
