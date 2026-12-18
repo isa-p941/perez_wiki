@@ -28,7 +28,7 @@ services:
       SELENIUM_REMOTE_URL: http://chrome:4444/wd/hub
     command: >
       sh -c "pip install --quiet -r tests/e2e/requirements-test.txt &&
-             pytest -v tests/e2e"
+             pytest -v tests/e2e/tests.py"
     depends_on:
       app:
         condition: service_healthy
