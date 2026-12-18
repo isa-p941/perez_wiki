@@ -23,9 +23,6 @@ def create_app():
         SECRET_KEY=os.getenv("SECRET_KEY", "notreallyasecret")
     )
 
-    # ensure the instance folder exists
-    os.makedirs(app.instance_path, exist_ok=True)
-
     # apply the blueprints to the app
     from perez import about, contact, index, projects, resume, de, es
     for module in (about, contact, index, projects, resume, de, es):
